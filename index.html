@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks 2026</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        .search-container {
+            margin-top: 1rem;
+        }
+        #searchInput {
+            width: 50%;
+            padding: 0.5rem;
+        }
+        #schedule {
+            margin: 2rem;
+        }
+        .talk {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            margin-bottom: 1rem;
+            padding: 1rem;
+        }
+        .talk h2 {
+            margin-top: 0;
+        }
+        .talk-meta {
+            color: #555;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks 2026</h1>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search by category...">
+        </div>
+    </header>
+    <main id="schedule">
+        <!-- Schedule will be dynamically generated here -->
+    </main>
+    <script>
+        const talks = [
+            {
+                title: "The Future of Artificial Intelligence",
+                speakers: ["John Doe"],
+                category: ["AI", "Machine Learning"],
+                duration: 60,
+                description: "A deep dive into the latest advancements in AI and what to expect in the coming years."
+            },
+            {
+                title: "Building Scalable Web Applications",
+                speakers: ["Jane Smith", "Peter Jones"],
+                category: ["Web Development", "Scalability"],
+                duration: 60,
+                description: "Learn how to design and build web applications that can handle millions of users."
+            },
+            {
+                title: "Cybersecurity in the Modern Age",
+                speakers: ["Mary Johnson"],
+                category: ["Cybersecurity"],
+                duration: 60,
+                description: "An overview of the current cybersecurity landscape and how to protect your systems."
+            },
+            {
+                title: "The Rise of Serverless Computing",
+                speakers: ["David Williams"],
+                category: ["Serverless", "Cloud Computing"],
+                duration: 60,
+                description: "Discover the benefits of serverless architecture and how to get started."
+            },
+            {
+                title: "Mastering a New Programming Language",
+                speakers: ["Emily Brown", "Michael Davis"],
+                category: ["Programming", "Software Development"],
+                duration: 60,
+                description: "A talk on the best practices on how to master a new programming language"
+            },
+            {
+                title: "The Ethics of AI",
+                speakers: ["Sarah Miller"],
+                category: ["AI", "Ethics"],
+                duration: 60,
+                description: "A discussion on the ethical implications of artificial intelligence and how we can ensure it is used for good."
+            }
+        ];
+
+        const scheduleContainer = document.getElementById('schedule');
+        const searchInput = document.getElementById('searchInput');
+
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function renderSchedule(filteredTalks) {
+            scheduleContainer.innerHTML = '';
+            let startTime = new Date();
+            startTime.setHours(10, 0, 0, 0);
+
+            filteredTalks.forEach((talk, index) => {
+                if (index === 3) {
+                    const lunchBreak = document.createElement('div');
+                    lunchBreak.className = 'talk';
+                    lunchBreak.innerHTML = `
+                        <h2>Lunch Break</h2>
+                        <p class="talk-meta">1 Hour</p>
+                    `;
+                    scheduleContainer.appendChild(lunchBreak);
+                    startTime.setMinutes(startTime.getMinutes() + 60);
+                }
+
+                const endTime = new Date(startTime.getTime() + talk.duration * 60000);
+
+                const talkElement = document.createElement('div');
+                talkElement.className = 'talk';
+                talkElement.innerHTML = `
+                    <h2>${talk.title}</h2>
+                    <p class="talk-meta">
+                        <strong>Time:</strong> ${formatTime(startTime)} - ${formatTime(endTime)}<br>
+                        <strong>Speakers:</strong> ${talk.speakers.join(', ')}<br>
+                        <strong>Category:</strong> ${talk.category.join(', ')}
+                    </p>
+                    <p>${talk.description}</p>
+                `;
+                scheduleContainer.appendChild(talkElement);
+
+                startTime = new Date(endTime.getTime() + 10 * 60000); // 10 minute break
+            });
+        }
+
+        function filterTalks() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filteredTalks = talks.filter(talk => {
+                return talk.category.some(category => category.toLowerCase().includes(searchTerm));
+            });
+            renderSchedule(filteredTalks);
+        }
+
+        searchInput.addEventListener('input', filterTalks);
+
+        // Initial render
+        renderSchedule(talks);
+    </script>
+</body>
+</html>
